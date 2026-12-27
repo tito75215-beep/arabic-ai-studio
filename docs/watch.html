@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#090b0f">
+  <title>مشاهدة الفيديو — ARABIC AI STUDIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090b0f;
+      --surface: #131720;
+      --elevated: #191e2a;
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #f2f4f8;
+      --muted: #9ca5b5;
+      --amber: #e6a637;
+      --amber-ink: #1a1204;
+      --teal: #2eb8a6;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', system-ui, sans-serif;
+      direction: rtl;
+      min-height: 100dvh;
+      padding: 0 14px 40px;
+    }
+    header {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .brand strong {
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      direction: ltr;
+      text-align: right;
+    }
+    .brand span { font-size: 11px; color: var(--muted); }
+    .btn-studio {
+      text-decoration: none;
+      background: var(--amber);
+      color: var(--amber-ink);
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    main {
+      max-width: 720px;
+      margin: 20px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--elevated);
+      color: var(--amber);
+    }
+    .player-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .video-box {
+      width: 100%;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    video {
+      width: 100%;
+      max-height: 70vh;
+      display: block;
+      background: #000;
+      border-radius: 12px;
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .meta h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      direction: ltr;
+    }
+    .spec {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--elevated);
+      border: 1px solid var(--line);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .btn {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      border: 1px solid var(--line);
+      background: var(--elevated);
+      color: var(--text);
+    }
+    .btn-primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #06211d;
+    }
+    .note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.65;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <strong>ARABIC AI STUDIO</strong>
+      <span>مشغل العرض المباشر للفيديو</span>
+    </div>
+    <a class="btn-studio" href="./">افتح الاستوديو</a>
+  </header>
+
+  <main>
+    <div class="switcher" role="tablist">
+      <button id="btnVert" class="tab-btn active" type="button">عمودي 9:16 (ريلز)</button>
+      <button id="btnHorz" class="tab-btn" type="button">أفقي 16:9 (يوتيوب)</button>
+    </div>
+
+    <section class="player-card">
+      <div class="video-box">
+        <video id="player" controls playsinline preload="metadata" src="./samples/arabic_ai_studio_vertical_9x16.mp4"></video>
+      </div>
+
+      <div class="meta">
+        <h1 id="videoTitle">فيديو عمودي 9:16 — مع صوت عربي عصبي وموسيقى</h1>
+        <div id="videoSpecs" class="specs">
+          <span class="spec">720×1280</span>
+          <span class="spec">H.264 / AAC</span>
+          <span class="spec">20s</span>
+          <span class="spec">1.33 MB</span>
+        </div>
+      </div>
+
+      <p class="note">
+        تم إنتاج هذا الفيديو وتصديره فعلياً داخل <strong>ARABIC AI STUDIO</strong> باللغة العربية، مع ترجمة كاريوكي متحركة، موسيقى خلفية بدون حقوق، ومؤثرات صوتية.
+      </p>
+
+      <div class="actions">
+        <a id="downloadBtn" class="btn btn-primary" href="./samples/arabic_ai_studio_vertical_9x16.mp4" download>تحميل هذا الفيديو MP4</a>
+        <a class="btn" href="./">اصنع فيديو خاص بك</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const videos = {
+      vert: {
+        src: './samples/arabic_ai_studio_vertical_9x16.mp4',
+        title: 'فيديو عمودي 9:16 — مع صوت عربي عصبي وموسيقى',
+        specs: ['720×1280', 'H.264 / AAC', '20s', '1.33 MB'],
+      },
+      horz: {
+        src: './samples/arabic_ai_studio_horizontal_16x9.mp4',
+        title: 'فيديو أفقي 16:9 — مناسب ليوتيوب',
+        specs: ['1280×720', 'H.264 / AAC', '16s', '1.15 MB'],
+      },
+    };
+
+    const player = document.getElementById('player');
+    const titleEl = document.getElementById('videoTitle');
+    const specsEl = document.getElementById('videoSpecs');
+    const dlBtn = document.getElementById('downloadBtn');
+    const btnVert = document.getElementById('btnVert');
+    const btnHorz = document.getElementById('btnHorz');
+
+    function selectVideo(key) {
+      const v = videos[key];
+      player.pause();
+      player.src = v.src;
+      player.load();
+      titleEl.textContent = v.title;
+      specsEl.innerHTML = v.specs.map((s) => `<span class="spec">${s}</span>`).join('');
+      dlBtn.href = v.src;
+      btnVert.classList.toggle('active', key === 'vert');
+      btnHorz.classList.toggle('active', key === 'horz');
+    }
+
+    btnVert.addEventListener('click', () => selectVideo('vert'));
+    btnHorz.addEventListener('click', () => selectVideo('horz'));
+  </script>
+</body>
+</html>
