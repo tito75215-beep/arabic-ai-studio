@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+exports/_jobs/
+exports/_tts/
+exports/*.tmp.mp4
+exports/*.mp4
+arabic-ai-studio.zip
+.env

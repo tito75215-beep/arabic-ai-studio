@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#090b0f">
+  <meta name="description" content="ARABIC AI STUDIO — استوديو عربي مجاني لإنتاج الفيديوهات بالذكاء الاصطناعي من هاتف الأندرويد، مع توليد السكربت والستوري بورد والتعليق الصوتي والترجمة المتحركة وتصدير MP4.">
+  <title>ARABIC AI STUDIO — استوديو إنتاج الفيديو العربي</title>
+  <link rel="stylesheet" href="/css/studio.css">
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="15" height="16" rx="2.5"/>
+          <path d="M17 9l5-3v12l-5-3z"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1 class="brand-title">ARABIC AI STUDIO</h1>
+        <span class="brand-sub">استوديو الفيديو العربي المجاني</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="ratio-switch" role="group" aria-label="أبعاد الفيديو">
+        <button id="ratioBtn916" class="ratio-btn active" type="button" data-ratio="9:16">9:16</button>
+        <button id="ratioBtn169" class="ratio-btn" type="button" data-ratio="16:9">16:9</button>
+      </div>
+      <button id="headerExportBtn" class="btn-header-export" type="button">
+        <span>تصدير</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="studio-shell">
+
+    <!-- ==================== PREVIEW STAGE ==================== -->
+    <section class="stage-column" aria-label="شاشة المعاينة">
+      <div class="stage-wrap">
+        <div id="canvasFrame" class="canvas-frame ratio-9-16">
+          <canvas id="previewCanvas" width="720" height="1280"></canvas>
+          <div id="safeZoneOverlay" class="safe-zone-overlay">
+            <div class="safe-zone-box">
+              <span class="safe-zone-tag">المنطقة الآمنة</span>
+            </div>
+          </div>
+          <div class="stage-badges">
+            <span id="stageSceneBadge" class="stage-chip">1 / 3</span>
+            <span id="stageRatioBadge" class="stage-chip">9:16 • HD</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="transport-bar">
+        <div class="timeline-track-wrap">
+          <input id="timelineScrubber" class="timeline-range" type="range" min="0" max="1000" value="0" aria-label="شريط زمن الفيديو">
+          <div id="timelineSegments" class="timeline-segments"></div>
+        </div>
+
+        <div class="transport-controls">
+          <div class="transport-group">
+            <button id="btnPrevScene" class="icon-btn" type="button" title="المشهد السابق" aria-label="المشهد السابق">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6l-8.5 6L19 18V6zM7 6H5v12h2V6z"/></svg>
+            </button>
+            <button id="btnPlayPause" class="play-btn" type="button" title="تشغيل أو إيقاف" aria-label="تشغيل أو إيقاف">
+              <svg id="playIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="pauseIcon" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+            </button>
+            <button id="btnNextScene" class="icon-btn" type="button" title="المشهد التالي" aria-label="المشهد التالي">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M5 6l8.5 6L5 18V6zm12 0h2v12h-2V6z"/></svg>
+            </button>
+          </div>
+
+          <span class="time-readout"><strong id="currentTimeText">00:00</strong> / <span id="totalTimeText">00:15</span></span>
+
+          <div class="transport-group">
+            <button id="btnToggleMute" class="icon-btn" type="button" title="كتم الصوت" aria-label="كتم الصوت">
+              <svg id="volOnIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <svg id="volOffIcon" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            </button>
+            <button id="btnSafeZone" class="icon-btn" type="button" title="المنطقة الآمنة" aria-label="إظهار المنطقة الآمنة">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="4 3"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WORKSPACE PANELS ==================== -->
+    <section class="workspace-column">
+
+      <!-- TAB 1: PREVIEW / HOME -->
+      <div id="panel-preview" class="panel active">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">مشروعك جاهز للتشغيل</h2>
+            <p class="section-desc">اضغط زر التشغيل بالأعلى لمشاهدة المشهد المتحرك مع الصوت والترجمة العربية.</p>
+          </div>
+        </div>
+
+        <div class="quick-stats">
+          <div class="stat-tile">
+            <span class="stat-label">المشاهد</span>
+            <span id="statScenes" class="stat-val">3</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">المدة الكلية</span>
+            <span id="statDuration" class="stat-val">15 ث</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">التنسيق</span>
+            <span id="statRatio" class="stat-val">9:16</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>عنوان المشروع</span>
+            <span id="saveIndicator" class="scene-item-sub">محفوظ تلقائياً</span>
+          </div>
+          <input id="projectTitleInput" class="input" type="text" placeholder="مثال: مستقبل الذكاء الاصطناعي">
+          <div class="btn-row">
+            <button id="btnQuickScript" class="btn btn-primary" type="button">توليد سكربت جديد</button>
+            <button id="btnQuickEdit" class="btn" type="button">تعديل المشهد الحالي</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>اختيار سريع للمشاهد</span>
+            <button id="btnQuickAddScene" class="btn btn-sm" type="button">+ مشهد</button>
+          </div>
+          <div id="quickSceneStrip" class="quick-scene-strip"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">حالة الأدوات المجانية</h3>
+          <div class="status-strip">
+            <span id="backendDot" class="status-dot warn"></span>
+            <span id="backendStatusText">جارٍ فحص خادم التصدير والصوت العصبي المجاني...</span>
+          </div>
+          <div class="status-strip">
+            <span class="status-dot"></span>
+            <span>المحرك البصري: HTML5 Canvas + GSAP + Web Audio API (يعمل 100% مجاناً بدون مفاتيح API)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: SCRIPT GENERATOR -->
+      <div id="panel-script" class="panel">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">مولّد السكربت العربي</h2>
+            <p class="section-desc">اصنع سيناريو فيديو متكامل بالمشاهد والنصوص والخطاف الافتتاحي مجاناً وبدون اشتراكات.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="field">
+            <label for="scriptTopicInput">عن ماذا يتحدث الفيديو؟</label>
+            <input id="scriptTopicInput" class="input" type="text" placeholder="مثال: 3 تطبيقات مجانية تغيّر حياتك من الهاتف">
+          </div>
+
+          <div class="field">
+            <span class="field-label">مقترحات سريعة</span>
+            <div id="topicChips" class="chip-row">
+              <button class="chip" type="button" data-topic="مستقبل الذكاء الاصطناعي على هاتفك">الذكاء الاصطناعي</button>
+              <button class="chip" type="button" data-topic="3 عادات صباحية تزيد تركيزك">تطوير الذات</button>
+              <button class="chip" type="button" data-topic="لماذا تفشل أغلب المشاريع الصغيرة؟">ريادة الأعمال</button>
+              <button class="chip" type="button" data-topic="معلومات مدهشة عن الفضاء">معلومات غريبة</button>
+              <button class="chip" type="button" data-topic="إطلاق متجرك الإلكتروني من الصفر">إعلان وتسويق</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="scriptCategory">نوع المحتوى</label>
+              <select id="scriptCategory" class="select">
+                <option value="tech">تقنية وذكاء اصطناعي</option>
+                <option value="motivation">تحفيز وتطوير ذات</option>
+                <option value="facts">معلومات وحقائق مدهشة</option>
+                <option value="promo">إعلان وتسويق منتج</option>
+                <option value="story">قصة قصيرة مؤثرة</option>
+                <option value="news">تقرير أو خبر سريع</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="scriptDialect">الأسلوب / اللهجة</label>
+              <select id="scriptDialect" class="select">
+                <option value="msa">فصحى احترافية</option>
+                <option value="eg">مصرية جذابة</option>
+                <option value="gulf">خليجية عصرية</option>
+                <option value="sd">سودانية دافئة</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="scriptDuration">عدد المشاهد / المدة</label>
+              <select id="scriptDuration" class="select">
+                <option value="3">قصير — 3 مشاهد (~15 ث)</option>
+                <option value="4" selected>متوسط — 4 مشاهد (~22 ث)</option>
+                <option value="5">كامل — 5 مشاهد (~30 ث)</option>
+                <option value="6">مطوّل — 6 مشاهد (~38 ث)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="scriptTone">نبرة الفيديو</label>
+              <select id="scriptTone" class="select">
+                <option value="energetic">حماسي وسريع</option>
+                <option value="cinema">سينمائي وهادئ</option>
+                <option value="edu">تعليمي وواضح</option>
+                <option value="bold">تشويقي وجريء</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="btnGenerateScript" class="btn btn-primary btn-block" type="button">توليد السكربت والمشاهد</button>
+        </div>
+
+        <div id="scriptResultCard" class="card hidden">
+          <div class="card-title">
+            <span>السكربت المقترح</span>
+            <span id="scriptMetaBadge" class="scene-item-sub"></span>
+          </div>
+          <div id="scriptOutput" class="script-output"></div>
+          <div class="btn-row">
+            <button id="btnApplyScript" class="btn btn-teal" type="button">إرسال للمشاهد</button>
+            <button id="btnRegenerateScript" class="btn" type="button">نسخة أخرى</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: STORYBOARD & SCENE EDITOR -->
+      <div id="panel-scenes" class="panel">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">الستوري بورد والمشاهد</h2>
+            <p class="section-desc">رتّب مشاهدك، عدّل النصوص، واختر القالب البصري وحركة النص والانتقال.</p>
+          </div>
+          <button id="btnAddScene" class="btn btn-primary btn-sm" type="button">+ مشهد</button>
+        </div>
+
+        <div id="sceneList" class="scene-list"></div>
+
+        <!-- Active Scene Editor -->
+        <div id="sceneEditorCard" class="card">
+          <div class="card-title">
+            <span id="editorTitle">تعديل المشهد 1</span>
+            <button id="btnPreviewThisScene" class="btn btn-sm" type="button">معاينة المشهد</button>
+          </div>
+
+          <div class="field">
+            <label for="editSceneTitle">عنوان المشهد (يظهر بخط عريض)</label>
+            <input id="editSceneTitle" class="input" type="text" maxlength="60">
+          </div>
+
+          <div class="field">
+            <label for="editSceneKicker">وسم علوي قصير (اختياري)</label>
+            <input id="editSceneKicker" class="input" type="text" maxlength="28" placeholder="مثال: الحقيقة الأولى">
+          </div>
+
+          <div class="field">
+            <label for="editSceneText">نص التعليق الصوتي والترجمة العربية</label>
+            <textarea id="editSceneText" class="textarea" rows="3" maxlength="400"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="editSceneDuration">مدة المشهد <span id="editDurationVal" class="field-value">5.0s</span></label>
+            <input id="editSceneDuration" class="range" type="range" min="2" max="15" step="0.5" value="5">
+          </div>
+
+          <div class="field">
+            <span class="field-label">تصميم الخلفية المتحركة</span>
+            <div id="presetGrid" class="preset-grid"></div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="editSceneMotion">حركة النص</label>
+              <select id="editSceneMotion" class="select">
+                <option value="rise">صعود ناعم</option>
+                <option value="pop">انبثاق ديناميكي</option>
+                <option value="scale">زوم سينمائي</option>
+                <option value="slide">انزلاق جانبي</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="editSceneTransition">الانتقال التالي</label>
+              <select id="editSceneTransition" class="select">
+                <option value="fade">تلاشي ناعم</option>
+                <option value="slide">سحب سينمائي</option>
+                <option value="zoom">تكبير درامي</option>
+                <option value="flash">وميض ضوئي</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="editSceneSfx">مؤثر بداية المشهد</label>
+              <select id="editSceneSfx" class="select">
+                <option value="none">بدون مؤثر</option>
+                <option value="whoosh">هواء سينمائي</option>
+                <option value="impact">ضربة بداية</option>
+                <option value="chime">رنين ناعم</option>
+                <option value="pop">نقرة أنيقة</option>
+                <option value="ding">إشعار واضح</option>
+                <option value="rise">تصاعد درامي</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="editBgImage">صورة خلفية (اختياري)</label>
+              <input id="editBgImage" class="input" type="file" accept="image/*" style="padding:7px;font-size:11.5px;">
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button id="btnClearBgImage" class="btn btn-sm btn-ghost hidden" type="button">إزالة صورة الخلفية</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: AUDIO & TTS -->
+      <div id="panel-audio" class="panel">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">الصوت والموسيقى والمؤثرات</h2>
+            <p class="section-desc">أضف تعليقاً صوتياً عربياً مجانياً بالذكاء الاصطناعي أو بصوتك، مع موسيقى خلفية بدون حقوق.</p>
+          </div>
+        </div>
+
+        <!-- TTS Card -->
+        <div class="card">
+          <div class="card-title">
+            <span>التعليق الصوتي العربي (مجاني)</span>
+            <span id="ttsTargetLabel" class="scene-item-sub">المشهد 1</span>
+          </div>
+
+          <div class="field">
+            <label for="ttsEngineSelect">مصدر الصوت المجاني</label>
+            <select id="ttsEngineSelect" class="select">
+              <option value="neural">صوت عربي عصبي AI مجاني (يُدمج في MP4)</option>
+              <option value="browser">صوت المتصفح المحلي (Web Speech API — فوري بدون خادم)</option>
+            </select>
+          </div>
+
+          <div id="neuralVoiceGroup" class="field">
+            <label for="neuralVoiceSelect">اختر المعلّق العربي</label>
+            <select id="neuralVoiceSelect" class="select"></select>
+          </div>
+
+          <div id="browserVoiceGroup" class="field hidden">
+            <label for="browserVoiceSelect">أصوات العربية المثبّتة على هاتفك</label>
+            <select id="browserVoiceSelect" class="select"></select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="ttsRate">سرعة النطق <span id="ttsRateVal" class="field-value">1.0x</span></label>
+              <input id="ttsRate" class="range" type="range" min="0.7" max="1.4" step="0.05" value="1">
+            </div>
+            <div class="field">
+              <label for="ttsPitch">طبقة الصوت <span id="ttsPitchVal" class="field-value">1.0</span></label>
+              <input id="ttsPitch" class="range" type="range" min="0.8" max="1.2" step="0.05" value="1">
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button id="btnGenerateSceneTTS" class="btn btn-primary" type="button">توليد صوت المشهد</button>
+            <button id="btnGenerateAllTTS" class="btn btn-teal" type="button">توليد صوت كل المشاهد</button>
+          </div>
+
+          <div id="sceneVoiceStatus" class="status-strip hidden">
+            <span class="status-dot"></span>
+            <span id="sceneVoiceStatusText">تم ربط الصوت بهذا المشهد</span>
+          </div>
+
+          <audio id="sceneAudioPlayer" class="hidden" controls style="width:100%;height:38px;"></audio>
+
+          <div class="btn-row">
+            <button id="btnRecordVoice" class="btn" type="button"><span class="rec-dot"></span> <span id="recordBtnLabel">سجّل صوتك</span></button>
+            <label class="btn" style="cursor:pointer;">
+              رفع صوت
+              <input id="uploadSceneAudio" type="file" accept="audio/*" class="hidden">
+            </label>
+            <button id="btnRemoveSceneAudio" class="btn btn-danger btn-sm hidden" type="button">حذف</button>
+          </div>
+        </div>
+
+        <!-- Background Music Card -->
+        <div class="card">
+          <h3 class="card-title">الموسيقى الخلفية (بدون حقوق ملكية)</h3>
+          <div class="field">
+            <label for="musicTrackSelect">اختر خلفية موسيقية</label>
+            <select id="musicTrackSelect" class="select">
+              <option value="none">بدون موسيقى خلفية</option>
+              <option value="ambient" selected>ملهم سينمائي هادئ (Ambient Pad)</option>
+              <option value="tech">تقني حديث (Tech Pulse)</option>
+              <option value="cinema">وثائقي درامي (Deep Drone)</option>
+              <option value="lofi">إيقاعي خفيف (Soft Lo-Fi)</option>
+              <option value="custom">ملف موسيقى خاص من هاتفي</option>
+            </select>
+          </div>
+
+          <div id="customMusicRow" class="field hidden">
+            <label for="uploadMusicFile">اختر ملف MP3 / WAV من هاتفك</label>
+            <input id="uploadMusicFile" class="input" type="file" accept="audio/*" style="padding:7px;font-size:12px;">
+          </div>
+
+          <div class="btn-row">
+            <button id="btnPreviewMusic" class="btn btn-sm" type="button">معاينة الموسيقى</button>
+            <button id="btnStopMusic" class="btn btn-sm btn-ghost" type="button">إيقاف</button>
+          </div>
+
+          <div class="field">
+            <label for="voiceVolume">مستوى التعليق الصوتي <span id="voiceVolVal" class="field-value">100%</span></label>
+            <input id="voiceVolume" class="range" type="range" min="0" max="150" value="100">
+          </div>
+          <div class="field">
+            <label for="musicVolume">مستوى الموسيقى الخلفية <span id="musicVolVal" class="field-value">24%</span></label>
+            <input id="musicVolume" class="range" type="range" min="0" max="100" value="24">
+          </div>
+          <div class="field">
+            <label for="sfxVolume">مستوى المؤثرات الصوتية <span id="sfxVolVal" class="field-value">55%</span></label>
+            <input id="sfxVolume" class="range" type="range" min="0" max="100" value="55">
+          </div>
+        </div>
+
+        <!-- SFX Tester -->
+        <div class="card">
+          <h3 class="card-title">مكتبة المؤثرات الصوتية الفورية</h3>
+          <div class="sfx-grid">
+            <button class="sfx-btn" type="button" data-sfx="whoosh"><span>هواء سينمائي</span><small class="scene-item-sub">Whoosh</small></button>
+            <button class="sfx-btn" type="button" data-sfx="impact"><span>ضربة بداية</span><small class="scene-item-sub">Impact</small></button>
+            <button class="sfx-btn" type="button" data-sfx="chime"><span>رنين ناعم</span><small class="scene-item-sub">Chime</small></button>
+            <button class="sfx-btn" type="button" data-sfx="pop"><span>نقرة أنيقة</span><small class="scene-item-sub">Pop</small></button>
+            <button class="sfx-btn" type="button" data-sfx="ding"><span>إشعار واضح</span><small class="scene-item-sub">Ding</small></button>
+            <button class="sfx-btn" type="button" data-sfx="rise"><span>تصاعد درامي</span><small class="scene-item-sub">Rise</small></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: SUBTITLES & MP4 EXPORT -->
+      <div id="panel-export" class="panel">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">الترجمة العربية وتصدير الفيديو</h2>
+            <p class="section-desc">اضبط شكل الترجمة العربية وصدّر الفيديو بصيغة MP4 فعلية جاهزة للنشر.</p>
+          </div>
+        </div>
+
+        <!-- Subtitle Settings -->
+        <div class="card">
+          <h3 class="card-title">إعدادات الترجمة العربية (Subtitles)</h3>
+          <div class="toggle-row">
+            <div class="toggle-label">
+              <strong>إظهار الترجمة على الفيديو</strong>
+              <span>تقسيم تلقائي للجمل مع تلوين الكلمة النشطة</span>
+            </div>
+            <label class="switch">
+              <input id="subtitleEnabled" type="checkbox" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="subtitleStyle">نمط الترجمة</label>
+              <select id="subtitleStyle" class="select">
+                <option value="karaoke">كاريوكي ذكي (تظليل الكلمة)</option>
+                <option value="glass">شريط زجاجي داكن</option>
+                <option value="box">إطار بارز عريض</option>
+                <option value="shadow">نص حر بظل سينمائي</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="subtitlePosition">موقع الترجمة</label>
+              <select id="subtitlePosition" class="select">
+                <option value="bottom">أسفل الشاشة</option>
+                <option value="center">منتصف الشاشة</option>
+                <option value="top">أعلى الشاشة</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="subtitleSize">حجم خط الترجمة <span id="subSizeVal" class="field-value">100%</span></label>
+            <input id="subtitleSize" class="range" type="range" min="75" max="135" value="100">
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-label">
+              <strong>شريط التقدم العلوي</strong>
+              <span>خط ذهبي رفيع يوضّح تقدم المشاهدة</span>
+            </div>
+            <label class="switch">
+              <input id="showProgressBar" type="checkbox" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Export Card -->
+        <div class="card">
+          <h3 class="card-title">تصدير الفيديو (MP4 حقيقي)</h3>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="exportQuality">الجودة والدقة</label>
+              <select id="exportQuality" class="select">
+                <option value="720" selected>720p HD (موصى به للهاتف)</option>
+                <option value="1080">1080p Full HD (جودة عالية)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="exportFps">معدل الإطارات</label>
+              <select id="exportFps" class="select">
+                <option value="24">24 إطار / ثانية (سينمائي)</option>
+                <option value="30" selected>30 إطار / ثانية (قياسي)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="export-spec-grid">
+            <div class="spec-box">
+              <span>الأبعاد النهائية</span>
+              <strong id="specResolution">720 × 1280</strong>
+            </div>
+            <div class="spec-box">
+              <span>صيغة الترميز</span>
+              <strong id="specCodec">MP4 (H.264 / AAC)</strong>
+            </div>
+          </div>
+
+          <button id="btnExportMP4" class="btn btn-primary btn-block" type="button">تصدير فيديو MP4 الآن</button>
+
+          <div id="exportProgressWrap" class="progress-wrap">
+            <div class="progress-bar"><div id="exportProgressFill" class="progress-fill"></div></div>
+            <div class="progress-meta">
+              <span id="exportProgressStage">جارٍ تجهيز الإطارات...</span>
+              <strong id="exportProgressPct">0%</strong>
+            </div>
+          </div>
+
+          <div id="exportResult" class="export-result">
+            <strong style="color:var(--teal);font-size:13.5px;">تم تصدير الفيديو MP4 بنجاح والتحقق منه!</strong>
+            <video id="exportedVideoPlayer" class="export-video-player" controls playsinline></video>
+            <div id="exportVerifyFacts" class="verify-facts"></div>
+            <a id="downloadMp4Link" class="btn btn-teal btn-block" download>تحميل ملف MP4 إلى الهاتف</a>
+          </div>
+        </div>
+
+        <!-- Secondary Free Exports -->
+        <div class="card">
+          <h3 class="card-title">أدوات مساعدة مجانية</h3>
+          <div class="btn-row">
+            <button id="btnDownloadSRT" class="btn btn-sm" type="button">تحميل الترجمة .SRT</button>
+            <button id="btnExportJSON" class="btn btn-sm" type="button">حفظ نسخة المشروع</button>
+            <button id="btnResetDemo" class="btn btn-sm btn-ghost" type="button">إعادة النموذج التجريبي</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Fixed Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="أقسام الاستوديو">
+    <button class="nav-item active" type="button" data-tab="preview">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      <span>المعاينة</span>
+    </button>
+    <button class="nav-item" type="button" data-tab="script">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span>السكربت</span>
+    </button>
+    <button class="nav-item" type="button" data-tab="scenes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      <span>المشاهد</span>
+    </button>
+    <button class="nav-item" type="button" data-tab="audio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+      <span>الصوت</span>
+    </button>
+    <button class="nav-item" type="button" data-tab="export">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>التصدير</span>
+    </button>
+  </nav>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="/vendor/gsap.min.js"></script>
+  <script src="/js/data.js"></script>
+  <script src="/js/audio-engine.js"></script>
+  <script src="/js/scene-engine.js"></script>
+  <script src="/js/script-gen.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
